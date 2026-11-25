@@ -69,11 +69,6 @@ extern unsigned int __heap_size;
 #define OS_SYS_MEM_NUM                                      20
 #define LOSCFG_MEMORY_BESTFIT                               1
 
-/* =============================================================================
-                                       printf module configuration
-============================================================================= */
-#define LOSCFG_KERNEL_PRINTF                                1
-
 #define LOS_KERNEL_TEST_NOT_SMOKE                           0
 
 /*=============================================================================
