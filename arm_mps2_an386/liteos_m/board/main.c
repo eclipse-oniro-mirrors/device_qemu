@@ -35,7 +35,9 @@
 #include "los_config.h"
 #include "uart.h"
 #include "los_debug.h"
+#ifdef LOSCFG_NET_LWIP
 #include "lan9118_eth_drv.h"
+#endif
 #include "los_task_pri.h"
 
 
@@ -84,7 +86,9 @@ LITE_OS_SEC_TEXT_INIT int main(void)
 
     Uart0RxIrqRegister();
 
+#ifdef LOSCFG_NET_LWIP
     NetInit();
+#endif
 
 #if (LOSCFG_USE_SHELL == 1)
     ret = LosShellInit();
