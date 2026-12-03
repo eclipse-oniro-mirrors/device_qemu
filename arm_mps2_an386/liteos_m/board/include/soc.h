@@ -50,6 +50,9 @@
 
 #define Uart0_Rx_IRQn          0
 
+#define OS_TICK_INT_NUM                15
+#define NUM_HAL_INTERRUPT_UART         (16U + Uart0_Rx_IRQn)
+
 #define SYSCLK_FREQ    25000000
 
 #define UART0_BASE     0x40004000

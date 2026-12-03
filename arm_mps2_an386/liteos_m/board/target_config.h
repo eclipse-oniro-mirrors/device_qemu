@@ -60,11 +60,6 @@
 /* IPC module configuration (SEM/MUX/QUEUE/EVENT) managed by Kconfig + vendor defconfig */
 
 /*=============================================================================
-                                       Software timer module configuration
-=============================================================================*/
-#define LOSCFG_BASE_CORE_SWTMR_IN_ISR                       1
-
-/*=============================================================================
                                        Memory module configuration
 =============================================================================*/
 extern unsigned int __heap_start;
