@@ -69,8 +69,13 @@ LITE_OS_SEC_TEXT_INIT int main(void)
     {
         extern char __init_array_start;
         extern char __init_array_end;
+#ifdef LOSCFG_OBSOLETE_API
+        ret = LOS_CppSystemInit((UINTPTR)&__init_array_start,
+                                (UINTPTR)&__init_array_end);
+#else
         ret = LOS_CppSystemInit((UINTPTR)&__init_array_start,
                                 (UINTPTR)&__init_array_end, NO_SCATTER);
+#endif
     }
 #endif
 #if (LOSCFG_SUPPORT_LITTLEFS == 1)
