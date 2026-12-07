@@ -29,7 +29,7 @@
  * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#if (LOSCFG_SUPPORT_FATFS == 1)
+#ifdef LOSCFG_SUPPORT_FATFS
 #include "ff_gen_drv.h"
 #include "fatfs.h"
 DiskDrvTypeDef g_diskDrv = { { 0 }, { 0 }, { 0 }, { 0 } };
