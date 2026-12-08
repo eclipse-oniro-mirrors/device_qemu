@@ -50,7 +50,6 @@
 /*=============================================================================
                                         Hardware interrupt module configuration
 =============================================================================*/
-#define LOSCFG_PLATFORM_HWI                                 1
 #define LOSCFG_USE_SYSTEM_DEFINED_INTERRUPT                 1
 /*=============================================================================
                                        Task module configuration
@@ -58,11 +57,6 @@
 #define LOSCFG_BASE_CORE_EXC_TSK_SWITCH                     1
 
 /* IPC module configuration (SEM/MUX/QUEUE/EVENT) managed by Kconfig + vendor defconfig */
-
-/*=============================================================================
-                                       Software timer module configuration
-=============================================================================*/
-#define LOSCFG_BASE_CORE_SWTMR_IN_ISR                       1
 
 /*=============================================================================
                                        Memory module configuration
@@ -75,18 +69,7 @@ extern unsigned int __heap_size;
 #define OS_SYS_MEM_NUM                                      20
 #define LOSCFG_MEMORY_BESTFIT                               1
 
-/* =============================================================================
-                                       printf module configuration
-============================================================================= */
-#define LOSCFG_KERNEL_PRINTF                                1
-
 #define LOS_KERNEL_TEST_NOT_SMOKE                           0
-
-/*=============================================================================
-                                       shell module configuration
-=============================================================================*/
-#define LOSCFG_USE_SHELL                                    1
-#define LOSCFG_SHELL_PRIO                                   3
 
 /*=============================================================================
                                         Initcall mechanism
