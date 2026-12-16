@@ -29,10 +29,10 @@
  */
 
 #include "los_config.h"
-#include "ram_virt_flash.h"
-#include "los_fs.h"
 
 #ifdef LOSCFG_SUPPORT_LITTLEFS
+#include "ram_virt_flash.h"
+#include "los_fs.h"
 
 struct fs_cfg {
     CHAR *mount_point;
