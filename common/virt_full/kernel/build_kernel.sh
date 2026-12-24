@@ -48,7 +48,9 @@ fi
 function copy_kernel(){
     rm -rf ${KERNEL_BUILD_ROOT}
     mkdir -p ${OHOS_SOURCE_ROOT}/out/kernel/OBJ
-    cp -rL ${KERNEL_SOURCE_DIR}  ${KERNEL_BUILD_ROOT}
+    # Exclude .git: in repo-managed trees its entries are symlinks into
+    # .repo/ which may be absent on the build host; not needed to build.
+    rsync -aL --exclude='.git' ${KERNEL_SOURCE_DIR}/ ${KERNEL_BUILD_ROOT}/
 
     cd ${KERNEL_BUILD_ROOT}
 
@@ -60,8 +62,8 @@ function copy_kernel(){
     ln -sf ${OHOS_SOURCE_ROOT}/drivers/hdf_core/interfaces/inner_api	${KERNEL_BUILD_ROOT}/drivers/hdf/inner_api
     ln -sf ${OHOS_SOURCE_ROOT}/drivers/hdf_core/framework/include	${KERNEL_BUILD_ROOT}/include/hdf
 ##hdf_cp
-    cp -arfL $OHOS_SOURCE_ROOT/third_party/bounds_checking_function	${KERNEL_BUILD_ROOT}/
-    cp -arfL $OHOS_SOURCE_ROOT/third_party/FreeBSD/sys/dev/evdev		${KERNEL_BUILD_ROOT}/drivers/hdf/
+    rsync -aL --exclude='.git' $OHOS_SOURCE_ROOT/third_party/bounds_checking_function ${KERNEL_BUILD_ROOT}/
+    rsync -aL --exclude='.git' $OHOS_SOURCE_ROOT/third_party/FreeBSD/sys/dev/evdev ${KERNEL_BUILD_ROOT}/drivers/hdf/
 ##fatal error: stdarg.h
     cp ${KERNEL_BUILD_ROOT}/include/linux/stdarg.h ${KERNEL_BUILD_ROOT}/bounds_checking_function/include
 
@@ -77,9 +79,9 @@ function copy_kernel(){
     fi
 
 #cp common_modules
-    cp -arfL  $OHOS_SOURCE_ROOT/kernel/linux/common_modules/memory_security ${KERNEL_BUILD_ROOT}/fs/proc
-    cp -arfL  $OHOS_SOURCE_ROOT/kernel/linux/common_modules/code_sign ${KERNEL_BUILD_ROOT}/fs
-    cp -arfL  $OHOS_SOURCE_ROOT/kernel/linux/common_modules/dec ${KERNEL_BUILD_ROOT}/fs
+    rsync -aL --exclude='.git' $OHOS_SOURCE_ROOT/kernel/linux/common_modules/memory_security ${KERNEL_BUILD_ROOT}/fs/proc
+    rsync -aL --exclude='.git' $OHOS_SOURCE_ROOT/kernel/linux/common_modules/code_sign ${KERNEL_BUILD_ROOT}/fs
+    rsync -aL --exclude='.git' $OHOS_SOURCE_ROOT/kernel/linux/common_modules/dec ${KERNEL_BUILD_ROOT}/fs
 #patch
     patch -d ${KERNEL_BUILD_ROOT} -p1 <${KERNEL_PATCH_PATH}/patch/hdf.patch
     patch -d ${KERNEL_BUILD_ROOT} -p1 <${KERNEL_PATCH_PATH}/patch/virt.patch
