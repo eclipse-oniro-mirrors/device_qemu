@@ -16,7 +16,7 @@
 #include "riscv_hal.h"
 #include "los_debug.h"
 #include "soc.h"
-#include "plic.h"
+#include "los_interrupt.h"
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -26,45 +26,17 @@ extern "C" {
 
 VOID HalIrqDisable(UINT32 vector)
 {
-    if (vector <= RISCV_SYS_MAX_IRQ) {
-        CLEAR_CSR(mie, 1 << vector);
-    } else {
-        PlicIrqDisable(vector);
-    }
+    (VOID)LOS_HwiDisable(vector);
 }
 
 VOID HalIrqEnable(UINT32 vector)
 {
-    if (vector <= RISCV_SYS_MAX_IRQ) {
-        SET_CSR(mie, 1 << vector);
-    } else {
-        PlicIrqEnable(vector);
-    }
+    (VOID)LOS_HwiEnable(vector);
 }
 
 VOID HalSetLocalInterPri(UINT32 interPriNum, UINT16 prior)
 {
-    PlicIrqSetPrio(interPriNum, prior);
-}
-
-BOOL HalBackTraceFpCheck(UINT32 value)
-{
-    if (value >= (UINT32)(UINTPTR)(&__bss_end)) {
-        return TRUE;
-    }
-
-    if ((value >= (UINT32)(UINTPTR)(&__start_and_irq_stack_top)) && (value < (UINT32)(UINTPTR)(&__except_stack_top))) {
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
-VOID HalPlicInit(VOID)
-{
-    PlicIrqInit();
-
-    HalIrqEnable(RISCV_MACH_EXT_IRQ);
+    (VOID)LOS_HwiSetPriority(interPriNum, (HWI_PRIOR_T)prior);
 }
 
 /* Board-level early setup hook, called by the arch reset_vector before
