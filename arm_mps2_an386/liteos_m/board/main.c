@@ -39,6 +39,9 @@
 #include "lan9118_eth_drv.h"
 #endif
 #include "los_task_pri.h"
+#ifdef LOSCFG_SHELL_DMESG
+#include "dmesg_pri.h"
+#endif
 
 
 unsigned int LosAppInit(VOID);
@@ -80,7 +83,7 @@ LITE_OS_SEC_TEXT_INIT int main(void)
 #endif
     }
 #endif
-#if (LOSCFG_SUPPORT_LITTLEFS == 1)
+#ifdef LOSCFG_SUPPORT_LITTLEFS
     LfsLowLevelInit();
 #endif
 
@@ -90,7 +93,10 @@ LITE_OS_SEC_TEXT_INIT int main(void)
     NetInit();
 #endif
 
-#if (LOSCFG_USE_SHELL == 1)
+#ifdef LOSCFG_USE_SHELL
+#ifdef LOSCFG_SHELL_DMESG
+    (VOID)OsDmesgInit();
+#endif
     ret = LosShellInit();
     if (ret != LOS_OK) {
         printf("LosAppInit failed! ERROR: 0x%x\n", ret);

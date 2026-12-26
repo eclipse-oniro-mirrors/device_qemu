@@ -43,7 +43,7 @@ extern "C" {
 #endif /* __cplusplus */
 #endif /* __cplusplus */
 
-#if (LOSCFG_SUPPORT_FATFS == 1)
+#ifdef LOSCFG_SUPPORT_FATFS
 typedef struct {
     DSTATUS (*disk_initialize)(BYTE);
     DSTATUS (*disk_status)(BYTE);
