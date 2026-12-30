@@ -32,7 +32,6 @@ import("//kernel/liteos_m/liteos.gni")
 kernel_module("bsp_config") {
   asmflags = board_asmflags
   sources = [
-    "driver/plic.c",
     "driver/uart.c",
     "main.c",
     "riscv_hal.c",
